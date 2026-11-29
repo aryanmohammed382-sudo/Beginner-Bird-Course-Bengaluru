@@ -497,7 +497,7 @@ function render(){
  }else{
   document.querySelector("#progress").textContent="Bird "+s.data.id+" of "+birds.length+" • Slide "+(s.part+1)+" of 2";
  }
- document.querySelector("#prev").disabled=slide===0;
+ const progressKey="bengaluru_course_completed_v1";let completed=[];try{completed=JSON.parse(localStorage.getItem(progressKey)||"[]");if(!Array.isArray(completed))completed=[];}catch(e){completed=[];}if(s.kind==="bird"&&s.part===1&&!completed.includes(s.data.id)){completed.push(s.data.id);try{localStorage.setItem(progressKey,JSON.stringify(completed));}catch(e){}}document.querySelector("#progress").textContent+=" · "+completed.length+"/"+birds.length+" species visited";document.querySelector("#prev").disabled=slide===0;
  document.querySelector("#next").textContent=slide===total-1?"Course complete":"Next →";
  if(s.kind==="intro"){const d=s.data;el.innerHTML='<div class="slide intro"><div class="eyebrow">FIELD SKILLS</div><h2>'+esc(d.title)+'</h2><p class="subtitle">'+esc(d.sub)+'</p><p class="lead">'+esc(d.body)+'</p><h3>Remember</h3><ul>'+d.tips.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></div>';return;}
  const b=s.data, links=media(b), clue=clues[b.common]||"Begin with its overall shape, main colours, bill and tail. Watch how it moves and where it feeds; compare a few regional examples before deciding.";
